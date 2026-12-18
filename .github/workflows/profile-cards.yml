@@ -13,19 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # No THEME: the action clears its output folder on every run, so all themes
+      # (including github and github_dark, used by the README) must come from one run.
       - uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           USERNAME: ${{ github.repository_owner }}
-          THEME: github
-          TIME_ZONE: Asia/Karachi
-          EXCLUDE: TeX,HTML,CSS
-      - uses: vn7n24fzkq/github-profile-summary-cards@release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          USERNAME: ${{ github.repository_owner }}
-          THEME: github_dark
           TIME_ZONE: Asia/Karachi
           EXCLUDE: TeX,HTML,CSS
